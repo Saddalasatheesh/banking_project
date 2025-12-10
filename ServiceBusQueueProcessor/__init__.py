@@ -1,16 +1,10 @@
-import os
-import json
-import pandas as pd
-from io import StringIO
-from datetime import datetime
-from dateutil import parser as dateparser
-
-from azure.storage.blob import BlobServiceClient
-from azure.cosmos import CosmosClient
-from dotenv import load_dotenv
 import azure.functions as func
+import json
+import logging
+from project.main import orchestrate_queue_event
 
 def main(msg: func.ServiceBusMessage):
+<<<<<<< HEAD
     """
     Azure Function triggered by Service Bus Queue.
     The queue message MUST contain: {"blob_url": "<url>"}
@@ -308,5 +302,11 @@ def ingest(blob_url):
             })
 
     print("Done!\n")
+=======
+    logging.info("Service Bus QueueProcessor triggered")
+>>>>>>> parent of f4b9a60 (day 4)
 
+    payload = json.loads(msg.get_body().decode())
+    orchestrate_queue_event(payload)
 
+    logging.info("QueueProcessor completed")
