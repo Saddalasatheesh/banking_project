@@ -36,9 +36,9 @@ def main(msg: func.ServiceBusMessage):
 # ============================================================
 load_dotenv()  # loads .env in the same directory
 
-COSMOS_ENDPOINT =  os.environ["CosmosDBConnection"].split(";")[0].split("=")[1]
-COSMOS_KEY = os.environ["CosmosDBConnection"].split(";")[1].split("=")[1]
-STORAGE_CONN = os.getenv("AzureWebJobsStorage")
+COSMOS_ENDPOINT = os.getenv("COSMOS_ENDPOINT")
+COSMOS_KEY = os.getenv("COSMOS_KEY")
+STORAGE_CONN = os.getenv("STORAGE_CONN")
 
 COSMOS_DB = "OperationalDB"
 
