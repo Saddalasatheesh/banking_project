@@ -127,7 +127,7 @@ bin
 obj
 appsettings.json
 local.settings.json
-notebooks/
+notebooks
 # Azurite artifacts
 __blobstorage__
 __queuestorage__
